@@ -1,0 +1,18 @@
+#christmas[hidden], html.christmas-season #standard-hero { display: none; }
+#christmas { background: #f9f5ea; color: #20392e; }
+.christmas-hero { padding: clamp(8rem, 17vw, 14rem) 1.5rem 4rem; color: #fffaf0; background: linear-gradient(90deg, rgba(15,43,32,.97),rgba(15,43,32,.78)), url('hero-bible.webp') center / cover; }
+.christmas-inner { max-width: 960px; margin: auto; }
+.christmas-hero h1 { font: 700 clamp(3.5rem, 10vw, 7rem)/.98 Georgia, serif; margin: .45em 0 .25em; }
+.christmas-hero p { line-height: 1.6; }
+.christmas-hero a { background: #f9e7b9; display: inline-block; color: #173629; padding: .8rem 1rem; margin-top: 1.25rem; border-radius: 4px; font-weight: 750; text-decoration: none; }
+.christmas-body { padding: 3rem 1.5rem; scroll-margin-top: 96px; }
+.christmas-body h2 { font: 700 clamp(2rem,5vw,3rem)/1.1 Georgia,serif; margin: .3em 0 .5em; }
+.christmas-reading { padding: clamp(1.25rem,4vw,2rem); border: 1px solid #c8c9b9; border-radius: 6px; background: #fffdf6; }
+.christmas-reading p { max-width: 68ch; line-height: 1.65; margin: .7rem 0; }
+#christmas-day { font-weight: 750; color: #853a34; }
+#christmas-join { font: inherit; font-weight: 700; background: #203d31; color: white; border: 0; border-radius: 4px; padding: .8rem 1rem; cursor: pointer; }
+#christmas-join:disabled { background: #e5ebdf; color: #203d31; cursor: default; }
+.christmas-events { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 1rem; margin-top: 2rem; }
+.christmas-event { border-top: 2px solid #9b6251; padding-top: 1rem; }
+.christmas-event h3 { margin-bottom: .4rem; }
+.christmas-event p { line-height: 1.55; }

@@ -581,6 +581,8 @@
   }
 </style>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<link rel="stylesheet" href="/images/christmas.css">
+<script src="/images/christmas.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -615,9 +617,42 @@
   <a href="#events" class="mob-cta">Join Us!</a>
 </div>
 <main id="main-content">
+<section id="christmas" hidden>
+  <div class="christmas-hero">
+    <div class="christmas-inner">
+      <p>Dale Baptist Church · Dale, Oklahoma</p>
+      <h1>Christmas at DBC</h1>
+      <p>Celebrate the birth of Jesus with us.<br><strong data-christmas-event="20">Christmas worship · Sunday, December 20 at 11:00 AM</strong></p>
+      <a href="#journey-to-christmas">Read today’s Advent entry</a>
+    </div>
+  </div>
+  <div class="christmas-body christmas-inner" id="journey-to-christmas">
+    <h2>Journey to Christmas</h2>
+    <article class="christmas-reading">
+      <p id="christmas-day">Loading today’s reading…</p>
+      <p><strong id="christmas-scripture"></strong></p>
+      <p id="christmas-reflection"></p>
+      <p><strong id="christmas-prompt"></strong></p>
+      <button id="christmas-join" type="button" hidden>I joined today</button>
+      <p id="christmas-count" role="status"></p>
+    </article>
+    <div class="christmas-events">
+      <article class="christmas-event" data-christmas-event="16">
+        <h3>Youth &amp; Kids Christmas Pajama Party</h3>
+        <p><strong>Wednesday, December 16</strong></p>
+        <p>Wear your favorite Christmas pajamas! The party takes the place of Youth Forum and Kid’s Korner during their regular time.</p>
+      </article>
+      <article class="christmas-event" data-christmas-event="20">
+        <h3>Christmas Worship Service</h3>
+        <p><strong>Sunday, December 20 at 11:00 AM</strong></p>
+        <p>Join us as we celebrate the birth of Jesus together.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="standard-hero">
   <div class="hero-image"></div>
   <div class="hero-content">
     <p class="hero-church-name">Dale Baptist Church — Dale, Oklahoma</p>
