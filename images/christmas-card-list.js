@@ -89,8 +89,34 @@ if (form) {
   });
 } else {
   const print = document.getElementById("card-print");
+  const sheet = document.createElement("section");
+  sheet.id = "card-print-sheet";
+  sheet.setAttribute("aria-hidden", "true");
+  sheet.innerHTML = '<div id="card-print-content"><h1>Christmas Card List</h1><div class="card-print-columns"><ul></ul><ul></ul></div></div>';
+  document.body.append(sheet);
+  const content = sheet.firstElementChild;
+  const columns = sheet.querySelectorAll("ul");
+  function fitPrintPage() {
+    // US Letter with 0.55-inch margins. Leave extra room for print rounding.
+    const pageHeight = 9.8 * 96;
+    const scale = Math.min(1, pageHeight / Math.max(1, content.offsetHeight));
+    content.style.transform = "scale(" + scale + ")";
+    sheet.style.height = Math.ceil(content.offsetHeight * scale) + "px";
+  }
   print.disabled = true;
-  print.addEventListener("click", () => window.print());
-  refresh().then(() => { print.disabled = false; })
+  print.addEventListener("click", () => {
+    fitPrintPage();
+    window.print();
+  });
+  window.addEventListener("beforeprint", fitPrintPage);
+  refresh().then(() => {
+    const names = [...list.children];
+    const midpoint = Math.ceil(names.length / 2);
+    columns[0].replaceChildren(...names.slice(0, midpoint).map(row => row.cloneNode(true)));
+    columns[1].replaceChildren(...names.slice(midpoint).map(row => row.cloneNode(true)));
+    fitPrintPage();
+    document.body.classList.add("card-print-ready");
+    print.disabled = false;
+  })
     .catch(error => { status.textContent = error.message; });
 }

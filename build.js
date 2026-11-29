@@ -188,8 +188,17 @@ const cardsPage = page(about, 'Christmas Card List', 'Dale Baptist Church Christ
       .card-list-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
       #card-names {list-style:none;margin:1rem 0;padding:0}
       #card-names li {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid #ddd}
+      #card-print-sheet {position:absolute;left:-10000px;top:0;visibility:hidden;width:7.35in}
+      #card-print-content {width:7.35in;color:#000;font:11pt/1.25 Arial,sans-serif;transform-origin:top left}
+      #card-print-content h1 {font-size:22pt;margin:0 0 14pt}
+      .card-print-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35in}
+      .card-print-columns ul {list-style:none;margin:0;padding:0}
+      .card-print-columns li {padding:4pt 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
       @page {size:letter portrait;margin:.55in}
       @media print {
+        body.card-print-ready > :not(#card-print-sheet) {display:none!important}
+        body.card-print-ready #card-print-sheet {position:relative;left:0;visibility:visible;overflow:hidden;max-width:100%}
+        body.card-print-ready #card-print-content {position:absolute;left:0;top:0}
         body header, body nav, body footer, .mobile-menu, .skip-link, .card-list-actions, .card-sharing-note, #card-status {display:none!important}
         html, body, main {margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
         .about-page-hero {padding:0!important;background:none!important;min-height:0!important}
@@ -200,7 +209,7 @@ const cardsPage = page(about, 'Christmas Card List', 'Dale Baptist Church Christ
         #card-names li {display:block;break-inside:avoid;padding:4pt 0}
       }
     </style>
-    <script type="module" src="/images/christmas-card-list.js?v=2"></script></head>`);
+    <script type="module" src="/images/christmas-card-list.js?v=3"></script></head>`);
 fs.writeFileSync(path.join(OUT,'christmas-card-list.html'), cardsPage);
 fs.writeFileSync(path.join(OUT,'terms.html'),policyPage(about,'terms'));
 fs.writeFileSync(path.join(OUT,'privacy.html'),policyPage(about,'privacy'));
