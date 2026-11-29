@@ -156,20 +156,27 @@ fs.writeFileSync(path.join(OUT,'friendsgiving-rsvp.html'),friendsgivingRsvpPage(
 fs.writeFileSync(path.join(OUT,'friendsgiving-thanks.html'),page(about,'Friendsgiving RSVP Received','Your Fancy Friendsgiving RSVP has been recorded.',`<main id="main-content"><div class="about-page-hero"><div class="about-hero-inner"><span class="about-hero-eyebrow">You’re on the list!</span><h1 class="about-hero-h1">We’ll See You at Friendsgiving.</h1><p class="about-hero-verse">Sunday, November 22 · 6:30–8:30 PM · Formal attire</p><a class="content-button" href="events.html">Return to Events</a></div></div></main>`));
 fs.writeFileSync(path.join(OUT,'candy-guess.html'),candyGuessPage(about));
 fs.writeFileSync(path.join(OUT,'turkey-season.html'),turkeySeasonPage(about));
-fs.writeFileSync(path.join(OUT,'game-admin.html'),gameAdminPage(about));
+const cardAdmin = `<section class="admin-section" id="christmas-card-admin">
+  <h2>Christmas Card List</h2>
+  <button class="content-button" type="button" id="card-manage">Manage names</button>
+  <form id="card-editor" hidden>
+    <div class="form-field"><label for="card-name">Name as shown on the list</label><input id="card-name" name="name" maxlength="120" required></div>
+    <div class="form-field"><label for="card-last-name">Last name for sorting</label><input id="card-last-name" name="lastName" maxlength="80" required></div>
+    <button class="content-button" type="submit">Add name</button>
+  </form>
+  <p id="card-status" role="status"></p>
+  <ul id="card-names" style="list-style:none;padding:0;line-height:2.4"></ul>
+</section>`;
+fs.writeFileSync(path.join(OUT,'game-admin.html'),gameAdminPage(about)
+  .replace('</section></main>', cardAdmin + '</section></main>')
+  .replace('</body>', '<script type="module" src="/images/christmas-card-list.js?v=2"></script></body>'));
 const cardsPage = page(about, 'Christmas Card List', 'Dale Baptist Church Christmas card list.', `<main id="main-content">
   <div class="about-page-hero"><div class="about-hero-inner"><h1 class="about-hero-h1">Christmas Card List</h1></div></div>
   <section class="content-shell card-list">
-    <p>For the Dale Baptist Church family. Please share this link within the church family.</p>
+    <p class="card-sharing-note">For the Dale Baptist Church family. Please share this link within the church family.</p>
     <div class="card-list-actions">
       <button class="content-button" type="button" id="card-print">Print list</button>
-      <button class="content-button" type="button" id="card-manage">Manage names</button>
     </div>
-    <form id="card-editor" hidden>
-      <div class="form-field"><label for="card-name">Name as shown on the list</label><input id="card-name" name="name" maxlength="120" placeholder="Alex &amp; Jamie Smith &amp; kids" required></div>
-      <div class="form-field"><label for="card-last-name">Last name for sorting</label><input id="card-last-name" name="lastName" maxlength="80" required></div>
-      <button class="content-button" type="submit">Add name</button>
-    </form>
     <p id="card-status" role="status">Loading names…</p>
     <ul id="card-names"></ul>
   </section>
@@ -179,20 +186,21 @@ const cardsPage = page(about, 'Christmas Card List', 'Dale Baptist Church Christ
     <style>
       .card-list {max-width:760px}
       .card-list-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
-      #card-editor {margin-bottom:1.25rem}
       #card-names {list-style:none;margin:1rem 0;padding:0}
       #card-names li {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid #ddd}
-      #card-names button {font:inherit;padding:.3rem .5rem}
+      @page {size:letter portrait;margin:.55in}
       @media print {
-        body header, body nav, body footer, .mobile-menu, .card-list-actions, #card-editor, #card-status, #card-names button {display:none!important}
+        body header, body nav, body footer, .mobile-menu, .skip-link, .card-list-actions, .card-sharing-note, #card-status {display:none!important}
+        html, body, main {margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
         .about-page-hero {padding:0!important;background:none!important;min-height:0!important}
-        .about-hero-h1 {color:#000!important;font-size:24pt!important}
-        .card-list {padding:0}
-        #card-names li {break-inside:avoid;padding:.25rem 0}
+        .about-hero-inner {padding:0!important;margin:0!important}
+        .about-hero-h1 {color:#000!important;font-size:22pt!important;margin:0 0 14pt!important}
+        .card-list {max-width:none;padding:0}
+        #card-names {columns:2;column-gap:.35in;margin:0;font-size:11pt;line-height:1.25}
+        #card-names li {display:block;break-inside:avoid;padding:4pt 0}
       }
     </style>
-    <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script defer src="/images/christmas-card-list.js"></script></head>`);
+    <script type="module" src="/images/christmas-card-list.js?v=2"></script></head>`);
 fs.writeFileSync(path.join(OUT,'christmas-card-list.html'), cardsPage);
 fs.writeFileSync(path.join(OUT,'terms.html'),policyPage(about,'terms'));
 fs.writeFileSync(path.join(OUT,'privacy.html'),policyPage(about,'privacy'));

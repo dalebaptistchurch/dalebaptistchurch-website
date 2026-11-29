@@ -34,7 +34,10 @@ function render(entries) {
 }
 
 async function refresh() {
-  render((await call()).entries);
+  const data = form
+    ? await call(endpoint + "?admin=1", { headers: await adminHeaders() })
+    : await call();
+  render(data.entries);
 }
 
 async function adminHeaders() {
@@ -71,29 +74,23 @@ async function save(method, body, button) {
   }
 }
 
-manage.addEventListener("click", () => {
-  const identity = window.netlifyIdentity;
-  if (!identity) {
-    status.textContent = "Sign-in is temporarily unavailable.";
-    return;
-  }
-  if (identity.currentUser()) startEditing();
-  else identity.open("login");
-});
-window.netlifyIdentity?.on("login", () => {
-  window.netlifyIdentity.close();
-  startEditing();
-});
-window.netlifyIdentity?.on("logout", () => {
-  editing = false;
-  form.hidden = true;
-  manage.hidden = false;
-  list.replaceChildren();
-  refresh().catch(error => { status.textContent = error.message; });
-});
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  save("POST", Object.fromEntries(new FormData(form)), form.querySelector("button"));
-});
-document.getElementById("card-print").addEventListener("click", () => window.print());
-refresh().catch(error => { status.textContent = error.message; });
+if (form) {
+  manage.addEventListener("click", startEditing);
+  window.netlifyIdentity?.on("logout", () => {
+    editing = false;
+    form.hidden = true;
+    manage.hidden = false;
+    status.textContent = "";
+    list.replaceChildren();
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    save("POST", Object.fromEntries(new FormData(form)), form.querySelector("button"));
+  });
+} else {
+  const print = document.getElementById("card-print");
+  print.disabled = true;
+  print.addEventListener("click", () => window.print());
+  refresh().then(() => { print.disabled = false; })
+    .catch(error => { status.textContent = error.message; });
+}
