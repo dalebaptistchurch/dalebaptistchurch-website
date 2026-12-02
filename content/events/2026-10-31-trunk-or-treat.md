@@ -9,4 +9,6 @@ details: "5:00 PM · Candy and monetary donations are welcome · Give monetary c
 image: /images/trunk-or-treat-2026.webp
 featured: true
 draft: false
+action_url: /candy-guess.html
+action_label: Enter the Candy Contest
 ---

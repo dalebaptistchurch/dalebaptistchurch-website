@@ -6,6 +6,21 @@
   NODE_VERSION = "22"
   NPM_FLAGS = "--no-audit --no-fund"
 
+# Global security headers — applied to every response
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Prevents the site from being embedded in iframes on other domains (clickjacking)
+    X-Frame-Options = "SAMEORIGIN"
+    # Stops browsers from guessing content types (MIME sniffing)
+    X-Content-Type-Options = "nosniff"
+    # Controls how much referrer info is sent when visitors click external links
+    # strict-origin-when-cross-origin: sends full URL for same-origin; only the origin for HTTPS→HTTPS cross-origin; nothing for HTTPS→HTTP
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Forces HTTPS for 1 year once the browser has visited once (HSTS)
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Admin panel: no indexing, no caching
 [[headers]]
   for = "/admin/*"
   [headers.values]
