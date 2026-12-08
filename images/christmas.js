@@ -39,14 +39,41 @@
     if (!response.ok) throw new Error('Participation unavailable');
     return response.json();
   }
+  function addPastReadings(readings) {
+    if (day === 1) return;
+    const archive = document.createElement('details');
+    archive.className = 'christmas-reading';
+    archive.style.marginTop = '1rem';
+    const heading = document.createElement('summary');
+    heading.textContent = 'Past Readings';
+    archive.append(heading);
+
+    readings.slice(0, day - 1).forEach((reading, index) => {
+      const entry = document.createElement('details');
+      entry.style.marginTop = '0.75rem';
+      const label = document.createElement('summary');
+      label.textContent = 'December ' + (index + 1);
+      entry.append(label);
+      for (const text of [reading.scripture, reading.reflection, reading.prompt]) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        entry.append(paragraph);
+      }
+      archive.append(entry);
+    });
+
+    button.closest('.christmas-reading').after(archive);
+  }
   async function loadReading() {
     const response = await fetch('/images/christmas-advent.json');
     if (!response.ok) throw new Error('Reading unavailable');
-    const reading = (await response.json())[day - 1];
+    const readings = await response.json();
+    const reading = readings[day - 1];
     document.getElementById('christmas-day').textContent = 'December ' + day + ' · Day ' + day + ' of 25';
     document.getElementById('christmas-scripture').textContent = reading.scripture;
     document.getElementById('christmas-reflection').textContent = reading.reflection;
     document.getElementById('christmas-prompt').textContent = reading.prompt;
+    addPastReadings(readings);
     if (!token) return;
     button.hidden = false;
     button.disabled = joined;
