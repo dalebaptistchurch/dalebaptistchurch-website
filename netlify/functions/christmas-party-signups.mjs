@@ -1,15 +1,12 @@
 import { getStore } from '@netlify/blobs';
 
 const items = [
-  ['savory', 'Savory snacks or appetizers'],
+  ['savory', 'Savory appetizers'],
   ['chips', 'Chips and dip'],
   ['fruit', 'Fruit tray'],
   ['veg', 'Veggie tray'],
   ['cookies', 'Cookies'],
   ['dessert', 'Brownies or another dessert'],
-  ['drinks', 'Drinks'],
-  ['plates', 'Plates and napkins'],
-  ['cups', 'Cups and ice'],
 ];
 const closes = Date.parse('2026-12-17T06:00:00Z');
 const json = (data, status = 200) => Response.json(data, {
