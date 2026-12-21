@@ -6,6 +6,6 @@ category: All Church
 description: "Gather with our church family for a focused time of prayer for our congregation, families and community."
 details: "5:00–5:45 PM · Second Sunday of each month"
 image: /images/events-2027/sunday-night-prayer.webp
-featured: false
+featured: true
 draft: false
 ---
